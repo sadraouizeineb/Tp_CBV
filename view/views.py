@@ -5,9 +5,10 @@ from view.models import BlogPost
 from view.forms import BlogForm
 class BlogView(ListView):
     model=BlogPost
-    #=BlogPost.objects.all()
-    context_object_name='posts'#posts à utiliser dans les pages html
+    context_object_name='posts'#posts à utiliser dans les pages html fl parcours 
     template_name="Posts/blogView.html"
+
+
 
 class BlogCreateWithFields(CreateView):
     model = BlogPost
@@ -25,11 +26,11 @@ class BlogCreateWithForm(CreateView):
 class blogUpdateView(UpdateView):
     model = BlogPost
     fields = ['title', 'author','content',]
-    pk_url_kwarg = 'pk'  # Le nom de l'URL argument qui contient l'ID de l'objet à mettre à jour
+    pk_url_kwarg = 'id'  
     template_name = "Posts/blogUpdate.html"
     success_url=reverse_lazy('Posts:listhtml')
 class blogDeleteView(DeleteView):
     model = BlogPost
-    pk_url_kwarg = 'pk'
+    pk_url_kwarg = 'id'
     template_name = "Posts/blogdelete.html"
     success_url=reverse_lazy('Posts:listhtml')

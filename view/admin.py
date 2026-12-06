@@ -9,8 +9,6 @@ class AuthorAdmin(admin.ModelAdmin):
 
 
 
-
-
 @admin.register(BlogPost)
 class BlogPostAdmin(admin.ModelAdmin):
     list_display = ("title", "author", "created_on")  
